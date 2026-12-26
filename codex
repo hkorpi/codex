@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -eu
+
+docker_opts=( --rm --init --cap-drop ALL --security-opt "no-new-privileges=true" --user ubuntu:ubuntu )
+
+if [ -t 0 ] && [ -t 1 ]; then
+  docker_opts+=( -it )
+fi
+
+docker run "${docker_opts[@]}" \
+  --workdir /home/ubuntu/workspace \
+  --mount type=bind,src=$(pwd),dst=/home/ubuntu/workspace \
+  codex "$@"
+
