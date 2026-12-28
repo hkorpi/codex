@@ -14,5 +14,5 @@ docker run "${docker_opts[@]}" \
   --workdir /home/ubuntu/workspace \
   --mount "type=bind,src=$(pwd),dst=/home/ubuntu/workspace" \
   --mount "type=bind,src=$git_mask,dst=/home/ubuntu/workspace/.git,readonly" \
-  codex "$@"
+  codex --sandbox danger-full-access --no-alt-screen "$@"
 
