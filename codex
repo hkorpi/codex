@@ -27,5 +27,5 @@ docker run "${docker_opts[@]}" \
   --mount "type=bind,src=$git_mask,dst=/home/ubuntu/workspace/.git,readonly" \
   codex --sandbox danger-full-access --no-alt-screen "$@"
 
-check_unmasked_git_metadata 'Warning: git metadata was added below the workspace root during the codex run.'
+check_unmasked_git_metadata 'Warning: git metadata was added to the workspace root during the codex run.'
 
