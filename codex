@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -eu
 
+git_mask=$(mktemp -d)
+trap 'rmdir "$git_mask"' EXIT
+
 docker_opts=( --rm --init --cap-drop ALL --security-opt "no-new-privileges=true" --user ubuntu:ubuntu )
 
 if [ -t 0 ] && [ -t 1 ]; then
@@ -10,5 +13,6 @@ fi
 docker run "${docker_opts[@]}" \
   --workdir /home/ubuntu/workspace \
   --mount "type=bind,src=$(pwd),dst=/home/ubuntu/workspace" \
+  --mount "type=bind,src=$git_mask,dst=/home/ubuntu/workspace/.git,readonly" \
   codex "$@"
 
