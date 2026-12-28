@@ -16,3 +16,8 @@ docker run "${docker_opts[@]}" \
   --mount "type=bind,src=$git_mask,dst=/home/ubuntu/workspace/.git,readonly" \
   codex --sandbox danger-full-access --no-alt-screen "$@"
 
+git_metadata=$(find "$(pwd -P)" -mindepth 2 -name .git -print)
+if [ -n "$git_metadata" ]; then
+  printf 'Warning: Unmasked git metadata found below the workspace root:\n%s\n' "$git_metadata" >&2
+fi
+
